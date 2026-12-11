@@ -1,0 +1,8 @@
+.build/
+*.app/
+.DS_Store
+*.shortcut
+*.zip
+标准.png
+精简.png
+明细.png

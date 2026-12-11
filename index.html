@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余量环 · QuotaRing for Mac</title>
+<meta name="description" content="查看 Mac 电量、Codex 与 Antigravity 的周配额、5 小时剩余和重置时间。下载原生 macOS 桌面悬浮窗。">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f9f8;color:#131e24;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}a{color:inherit;text-decoration:none}main,nav,footer{width:min(1130px,90%);margin:auto}nav,footer,.row,.tabs{display:flex;align-items:center;justify-content:space-between}nav{height:86px;border-bottom:1px solid #dce3df}nav a{font-size:14px;font-weight:500}nav a:first-child{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:750;letter-spacing:-.7px}nav img{width:46px}nav a:hover,footer a:hover{text-decoration:underline}.hero{display:grid;grid-template-columns:43fr 57fr;gap:36px;align-items:center;padding:68px 0 82px}.kicker{font-size:12px;font-weight:650;color:#24765a;letter-spacing:1.6px}.kicker:before{content:"";display:inline-block;width:8px;height:8px;background:#35b988;border-radius:50%;margin-right:9px}h1{font-size:clamp(41px,4vw,62px);letter-spacing:-.045em;line-height:1.19;margin:20px 0;font-weight:750}p{color:#516167;margin:0}header p{font-size:17px;max-width:370px}header .row{justify-content:flex-start;gap:22px;margin:32px 0 12px}.cta{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:14px;background:#14272a;color:white;font-weight:600}.cta:hover{background:#17634e}.cta svg{width:19px}.guide{font-size:14px;border-bottom:1px solid #748783}small{display:block;color:#56676a;font-size:12px}figure{margin:0}.stage{background:radial-gradient(ellipse at 86% 6%,#edffd2,transparent 48%),radial-gradient(ellipse at 4% 88%,#7a97fa,transparent 49%),linear-gradient(145deg,#7adad1,#afebd8 57%,#568e9c);position:relative;min-height:410px;display:grid;place-items:center;overflow:hidden;border-radius:30px;padding:40px 25px 65px}.stage:before,.stage:after{content:"";position:absolute;width:105%;height:75%;border-radius:100%;transform:rotate(-26deg);left:18%;bottom:-44%;background:linear-gradient(140deg,#559ca8,#23394e)}.stage:after{background:linear-gradient(155deg,#284764,#142432);transform:rotate(21deg);left:-37%;bottom:-51%}.stage img{position:relative;z-index:1;width:min(100%,430px);filter:drop-shadow(0 18px 20px #14283744)}.stage img[hidden]{display:none}.stage #compact{width:min(100%,345px)}.stage #details{width:min(100%,364px)}.tabs{position:absolute;z-index:2;bottom:18px;gap:3px;background:#13252acc;border-radius:99px;padding:4px}.tabs button{border:none;border-radius:99px;padding:7px 16px;color:#fff;background:none;font:inherit;font-size:13px;cursor:pointer}.tabs button[aria-pressed=true]{background:white;color:#14272a}figcaption{font-size:12px;text-align:center;color:#5c6f71;margin-top:11px}.install{border-top:1px solid #dce3df;padding:42px 0 56px}h2{margin:0 0 25px;font-size:30px;letter-spacing:-1px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:38px}h3{margin:0 0 9px;font-size:18px}b{color:#217656;font-size:13px;margin-right:10px}.steps p,aside{font-size:14px}.steps a,aside a{text-decoration:underline;text-underline-offset:3px}aside{padding:20px 23px;background:#e9f0ed;border-radius:16px;margin-top:30px;color:#364b47}details{margin-top:16px}summary{cursor:pointer}code{font-size:12px;overflow-wrap:anywhere}footer{border-top:1px solid #dce3df;font-size:13px;color:#526563;padding:22px 0 36px;gap:20px}
+@media(max-width:850px){.hero,.steps{grid-template-columns:1fr}.hero{gap:32px;padding:38px 0}.stage{min-height:305px;padding:28px 14px 70px}header p{max-width:500px}nav{height:70px}.steps{gap:24px}h1{font-size:44px}.install{padding-top:28px}header .row{gap:16px}.cta{padding:12px 16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><a href="./"><img src="icon.png" alt="">余量环</a><a href="https://github.com/lsk040708/QuotaRing">GitHub 源码 ↗</a></nav>
+<main><section class="hero"><header><div class="kicker">QUOTARING　/　macOS</div>
+<h1>电量和 AI 配额，<br>抬眼就能看见。</h1>
+<p>把 Mac 电量、Codex 和 Antigravity 放到桌面一角。每周还剩多少，5 小时额度何时重置，打开浮窗就知道。</p>
+<div class="row"><a class="cta" href="https://github.com/lsk040708/QuotaRing/releases/latest/download/QuotaRing-macOS.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a><a href="#setup" class="guide">安装说明 ↓</a></div>
+<small>v1.3.0　·　macOS 14+　·　Apple 芯片与 Intel</small>
+<small>本版尚未通过 Apple 公证，请先查看安装说明。</small></header>
+<figure><div class="stage"><img id="standard" src="standard.png" alt="标准模式，Mac 电量与 AI 配额分区显示"><img id="compact" hidden src="compact.png" alt="精简模式，只保留圆环和关键读数"><img id="details" hidden src="details.png" alt="明细模式，显示已用、剩余和重置时间">
+<div class="tabs" role="group" aria-label="切换预览"><button aria-controls="standard" aria-pressed="true">标准</button><button aria-controls="compact" aria-pressed="false">精简</button><button aria-controls="details" aria-pressed="false">明细</button></div></div><figcaption>点击切换视图 · 图中为演示数据</figcaption></figure></section>
+<section class="install" id="setup"><h2>在你的 Mac 上使用</h2><div class="steps">
+<div><h3><b>01</b>下载并安装</h3><p>解压 ZIP，把「余量环.app」拖入「应用程序」。也可以按 <a href="https://github.com/lsk040708/QuotaRing#从源码构建">源码构建说明</a> 在自己电脑上编译。</p></div>
+<div><h3><b>02</b>登录常用客户端</h3><p>登录本机的 Codex 或 ChatGPT 客户端。要查看 Gemini 和 Claude 与 GPT 的配额，请保持 Antigravity 运行。各项独立读取。</p></div>
+<div><h3><b>03</b>把浮窗放在手边</h3><p>拖动顶部调整位置，点击圆环查看明细。点右上角的省略号切换精简模式或置顶。读数取自本机，无需把密钥交给作者。</p></div></div>
+<aside><strong>首次打开</strong>　此版本使用临时签名，未通过 Apple 开发者 ID 签名与公证。如果系统提示无法验证开发者，请先核对下载来源与校验值。确认信任后，按 <a href="https://support.apple.com/zh-cn/102445">Apple 安全说明</a> 在「系统设置 → 隐私与安全性」中单独允许此应用。<details><summary>核对 v1.3.0 安装包的 SHA-256</summary><code>3babd1d65d2552c83ff0a81917503523cb860df6076cb9753912c18b85fe3187</code></details></aside></section>
+</main><footer><span>余量环 · QuotaRing</span><a href="https://github.com/lsk040708/QuotaRing/releases">所有版本 ↗</a><a href="https://github.com/lsk040708/QuotaRing/issues">反馈问题 ↗</a></footer>
+<script>
+const buttons = document.querySelectorAll('button[aria-controls]');
+for (const button of buttons) button.onclick = () => {
+ for (const option of buttons) {
+   const active = option === button;
+   option.setAttribute('aria-pressed',String(active));
+   document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
+ }
+};
+</script></body></html>
